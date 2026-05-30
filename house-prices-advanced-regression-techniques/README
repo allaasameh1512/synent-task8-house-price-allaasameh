@@ -1,0 +1,150 @@
+---
+
+#  House Price Prediction — Machine Learning Project
+
+## Problem Statement
+
+The goal of this project is to predict house prices based on various numerical and categorical features using machine learning regression models. The model learns patterns from historical housing data to estimate property prices accurately.
+
+---
+
+## Dataset Details
+
+The dataset used in this project is from Kaggle:
+House Prices - Advanced Regression Techniques
+[https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques)
+
+### Dataset Information:
+
+* Training samples: 1460 rows
+* Features: 80+ variables
+* Target variable: `SalePrice`
+
+### Feature Types:
+
+* Numerical features (area, year, quality scores)
+* Categorical features (neighborhood, house type, condition)
+* Structural features (basement, garage, rooms, etc.)
+
+---
+
+## Approach
+
+The project follows a complete machine learning pipeline:
+
+### 1. Data Preprocessing
+
+* Handled missing values:
+
+  * Categorical → filled with `"None"` or mode
+  * Numerical → filled with median or 0
+* Removed irrelevant column (`Id`)
+
+### 2. Feature Engineering
+
+New features were created to improve model performance:
+
+* `TotalSF` → total square footage
+* `TotalBath` → total bathrooms
+* `HouseAge`
+* `RemodAge`
+* Binary indicators:
+
+  * HasGarage
+  * HasPool
+  * HasBasement
+  * HasFireplace
+
+### 3. Encoding
+
+* Label Encoding applied to categorical variables
+
+### 4. Target Transformation
+
+* Applied log transformation to `SalePrice` to reduce skewness
+
+### 5. Feature Selection
+
+* Used Random Forest feature importance
+* Selected top 15 most important features
+
+### 6. Models Used
+
+* Linear Regression
+* Decision Tree Regressor
+* Random Forest Regressor
+
+### 7. Evaluation Metrics
+
+* RMSE (Root Mean Squared Error)
+* MAE (Mean Absolute Error)
+* R² Score
+* 5-Fold Cross Validation
+
+---
+
+## Results
+
+The Random Forest model achieved the best performance among all models.
+
+### Best Model:
+
+* Random Forest Regressor
+
+### Performance Summary:
+
+* Highest R² Score
+* Lowest RMSE
+* Most stable cross-validation results
+
+### Evaluation Metrics Used:
+* RMSE
+* MAE
+* R² Score
+* Cross-validation R²
+---
+## Visualizations
+The project generates the following plots:
+* Target distribution (original vS log-transformed)
+* Feature importance chart
+* Model comparison (RMSE, MAE, R²)
+* Actual vs Predicted values
+* Residual analysis
+* Correlation heatmap
+Saved files:
+target_distribution.png
+feature_importance.png
+model_comparison.png
+actual_vs_predicted.png
+residuals.png
+correlation_heatmap.png
+---
+## Technologies Used
+* Python 
+* Pandas, NumPy
+* Matplotlib, Seaborn
+* Scikit-learn
+* Machine Learning Models:
+  * Linear Regression
+  * Decision Tree
+  * Random Forest
+---
+## Key Insights
+ Random Forest performs best among all models tested
+ Feature engineering significantly improves accuracy
+ Log transformation helps reduce skewness in target variable
+ House quality and size are the most important predictors
+
+Machine Learning project built for regression practice including:
+ Data preprocessing
+ Feature engineering
+ Model training
+ Evaluation and visualization
+##  Project Status
+ Data preprocessing completed
+ Feature engineering completed
+ Model training completed
+ Evaluation completed
+ Visualizations generated
+ Prediction system implemented
+
